@@ -1,0 +1,16 @@
+name: Keep PV RAG App Awake
+
+on:
+  schedule:
+    - cron: '0 */8 * * *' # Runs every 8 hours
+  workflow_dispatch:       # Lets you trigger it manually anytime
+
+jobs:
+  keep-awake:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wake PV RAG Streamlit app
+        uses: gpenessot/streamlit-keep-alive@v1
+        with:
+          app-urls: |
+            https://pv-regulatory-audit-assistant-nc43zutxuhblt8jv3xmtm6.streamlit.app/
